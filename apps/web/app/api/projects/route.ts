@@ -1,4 +1,4 @@
-import { apiRequestSchemas, PLAN_LIMITS, type ApiSuccess } from "@askwell/shared";
+import { apiRequestSchemas, PLAN_LIMITS, type ApiSuccess, type Plan } from "@askwell/shared";
 import { provisionAccount } from "../../../lib/accounts/provision";
 import { projectError, readAccountPlan, toProject, withProjectOwner } from "../../../lib/projects/owner";
 import { createServiceClient } from "../../../lib/supabase/service";
@@ -23,7 +23,7 @@ export function POST(request: Request) {
     });
     if (!input.success) return projectError("INVALID_INPUT", "Provide a valid project name.", 400);
 
-    let plan = await readAccountPlan(client, userId);
+    let plan: Plan | null = await readAccountPlan(client, userId);
     if (!plan) {
       await provisionAccount(userId);
       plan = await readAccountPlan(client, userId);
