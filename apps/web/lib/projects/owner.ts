@@ -29,7 +29,9 @@ export async function withProjectOwner(
 export async function readAccountPlan(client: Awaited<ReturnType<typeof createOwnerClient>>, userId: string) {
   const { data, error } = await client.from("accounts").select("plan").eq("clerk_user_id", userId).maybeSingle();
   if (error) throw error;
-  return data?.plan ?? null;
+  if (!data) return null;
+  if (data.plan !== "free" && data.plan !== "pro") throw new Error("Invalid account plan.");
+  return data.plan;
 }
 
 export function toProject(row: Tables<"projects">, plan: Plan): Project {
