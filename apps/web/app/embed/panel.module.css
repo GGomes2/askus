@@ -1,0 +1,140 @@
+.panel {
+  --surface: rgb(255 255 255 / 5%);
+  --line: rgb(255 255 255 / 15%);
+  --muted: #bababa;
+  --radius: 1rem;
+  --blur: 16px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+  font: 0.875rem/1.45 Geist, Arial, Helvetica, sans-serif;
+  background: radial-gradient(ellipse at top right, #242424, #101010 65%);
+  color: #fafafa;
+}
+
+.header,
+.footer {
+  background: var(--surface);
+  backdrop-filter: blur(var(--blur));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.header h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  flex: 0 0 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+.close:hover {
+  background: var(--surface);
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+
+.visitor,
+.bot {
+  flex: none;
+  max-width: 88%;
+  padding: 0.6rem 0.75rem;
+  border-radius: calc(var(--radius) * 0.75);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visitor {
+  align-self: flex-end;
+  background: #efefef;
+  color: #191919;
+}
+
+.bot {
+  align-self: flex-start;
+  background: #303030;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 0.75rem;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #101010;
+  font-size: 1rem;
+}
+
+.composer button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.5rem;
+  background: #fafafa;
+  color: #101010;
+  font-weight: 700;
+}
+
+.composer button:disabled {
+  background: #303030;
+  color: var(--muted);
+}
+
+.close,
+.composer button:not(:disabled) {
+  cursor: pointer;
+}
+
+.panel :focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
+}
+
+.notice,
+.badge {
+  color: var(--muted);
+}
+
+.badge {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
